@@ -8,6 +8,8 @@ contract ERC20WithBlackListAndSetupList is ERC20 {
     address public owner;
     mapping(address => bool) public blackList;
     mapping(address => bool) public setupList;
+    address[] public blackListArray;
+    address[] public setupListArray;
 
     event OwnershipTransferred(address indexed previousOwner, address indexed newOwner);
     event AddedToBlackList(address indexed account);
@@ -32,23 +34,63 @@ contract ERC20WithBlackListAndSetupList is ERC20 {
     }
 
     function addToBlackList(address account) external onlyOwner {
-        blackList[account] = true;
-        emit AddedToBlackList(account);
+        if (!blackList[account]) {
+            blackList[account] = true;
+            blackListArray.push(account);
+            emit AddedToBlackList(account);
+        }
     }
 
     function removeFromBlackList(address account) external onlyOwner {
-        blackList[account] = false;
-        emit RemovedFromBlackList(account);
+        if (blackList[account]) {
+            blackList[account] = false;
+            for (uint256 i = 0; i < blackListArray.length; i++) {
+                if (blackListArray[i] == account) {
+                    blackListArray[i] = blackListArray[blackListArray.length - 1];
+                    blackListArray.pop();
+                    break;
+                }
+            }
+            emit RemovedFromBlackList(account);
+        }
     }
 
     function addToSetupList(address account) external onlyOwner {
-        setupList[account] = true;
-        emit AddedToSetupList(account);
+        if (!setupList[account]) {
+            setupList[account] = true;
+            setupListArray.push(account);
+            emit AddedToSetupList(account);
+        }
     }
 
     function removeFromSetupList(address account) external onlyOwner {
-        setupList[account] = false;
-        emit RemovedFromSetupList(account);
+        if (setupList[account]) {
+            setupList[account] = false;
+            for (uint256 i = 0; i < setupListArray.length; i++) {
+                if (setupListArray[i] == account) {
+                    setupListArray[i] = setupListArray[setupListArray.length - 1];
+                    setupListArray.pop();
+                    break;
+                }
+            }
+            emit RemovedFromSetupList(account);
+        }
+    }
+
+    function isBlackListed(address account) external view returns (bool) {
+        return blackList[account];
+    }
+
+    function isSetupListed(address account) external view returns (bool) {
+        return setupList[account];
+    }
+
+    function getAllBlackList() external view returns (address[] memory) {
+        return blackListArray;
+    }
+
+    function getAllSetupList() external view returns (address[] memory) {
+        return setupListArray;
     }
 
     function _update(address from, address to, uint256 value) internal override {

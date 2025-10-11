@@ -336,6 +336,25 @@
 				"type": "function"
 			},
 			{
+				"inputs": [
+					{
+						"internalType": "uint256",
+						"name": "",
+						"type": "uint256"
+					}
+				],
+				"name": "blackListArray",
+				"outputs": [
+					{
+						"internalType": "address",
+						"name": "",
+						"type": "address"
+					}
+				],
+				"stateMutability": "view",
+				"type": "function"
+			},
+			{
 				"inputs": [],
 				"name": "decimals",
 				"outputs": [
@@ -343,6 +362,70 @@
 						"internalType": "uint8",
 						"name": "",
 						"type": "uint8"
+					}
+				],
+				"stateMutability": "view",
+				"type": "function"
+			},
+			{
+				"inputs": [],
+				"name": "getAllBlackList",
+				"outputs": [
+					{
+						"internalType": "address[]",
+						"name": "",
+						"type": "address[]"
+					}
+				],
+				"stateMutability": "view",
+				"type": "function"
+			},
+			{
+				"inputs": [],
+				"name": "getAllSetupList",
+				"outputs": [
+					{
+						"internalType": "address[]",
+						"name": "",
+						"type": "address[]"
+					}
+				],
+				"stateMutability": "view",
+				"type": "function"
+			},
+			{
+				"inputs": [
+					{
+						"internalType": "address",
+						"name": "account",
+						"type": "address"
+					}
+				],
+				"name": "isBlackListed",
+				"outputs": [
+					{
+						"internalType": "bool",
+						"name": "",
+						"type": "bool"
+					}
+				],
+				"stateMutability": "view",
+				"type": "function"
+			},
+			{
+				"inputs": [
+					{
+						"internalType": "address",
+						"name": "account",
+						"type": "address"
+					}
+				],
+				"name": "isSetupListed",
+				"outputs": [
+					{
+						"internalType": "bool",
+						"name": "",
+						"type": "bool"
 					}
 				],
 				"stateMutability": "view",
@@ -414,6 +497,25 @@
 						"internalType": "bool",
 						"name": "",
 						"type": "bool"
+					}
+				],
+				"stateMutability": "view",
+				"type": "function"
+			},
+			{
+				"inputs": [
+					{
+						"internalType": "uint256",
+						"name": "",
+						"type": "uint256"
+					}
+				],
+				"name": "setupListArray",
+				"outputs": [
+					{
+						"internalType": "address",
+						"name": "",
+						"type": "address"
 					}
 				],
 				"stateMutability": "view",
@@ -670,11 +772,11 @@
 			]
 		},
 		"contract-fa63c5bdb3.sol": {
-			"keccak256": "0xa04c2ba03b082ff1e0f0db91459e52ab633df5076edb9a3ff549a1a69af30e76",
+			"keccak256": "0x9ecea2d5376ebffcc387802964b58ebc9f7feb2403b3b9e65f07277279f5ae8e",
 			"license": "MIT",
 			"urls": [
-				"bzz-raw://909259b95c6432ccbdb400095b441387d280a0abd61b9def055878928672f741",
-				"dweb:/ipfs/QmWYjce5B58HEGQB5Vbh6eEcwthemdkftEmQUB2i6hkvXK"
+				"bzz-raw://a557ba2ac71ef3cd6cc346a3a2d1b3adbe957d61ed6d617bf3c34b8abf5be7a9",
+				"dweb:/ipfs/Qmdpka9TTxTRGPZZeVkziurNTDHjHAgciVpPWPTGYLNbvs"
 			]
 		}
 	},
